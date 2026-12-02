@@ -1,6 +1,9 @@
 substitutions:
   name: ujin-ekf
   device_description: Ujin ekf
+  room: "Холл"
+  light_1_device: light.kithen1
+  light_2_device: light.gyverlamp
 
 esphome:
   name: $name
@@ -8,7 +11,7 @@ esphome:
   on_boot:
     - priority: -100
       then:
-        - rtttl.play: 'short:d=20,o=5,b=100:e6' 
+        - rtttl.play: 'short:d=16,o=5,b=100:e6'
 
 esp32:
   board: denky_d4
@@ -16,15 +19,18 @@ esp32:
   framework:
     type: esp-idf
     advanced:
-      minimum_chip_revision: "3.1" 
+      minimum_chip_revision: "3.1"  
+      flash_chip: generic      # экономит небольшой объём IRAM
+      sram1_as_iram: true      # включает дополнительные 40 КБ IRAM
 
 #-------------------------------------------
 # PSRAM
 #-------------------------------------------
-#psram:
-#  mode: quad
-#  speed: 80MHz
-
+psram:
+  mode: quad
+  speed: 80MHz
+logger:
+  
 #-------------------------------------------
 # I2c
 #-------------------------------------------
@@ -41,8 +47,21 @@ packages:
   web: !include included/web.yaml
   device_base: !include packages/device_base.yaml
   
- # but: !include 
- #  file: packages/ujin/button/button_ekf_aqua.yaml
+  but: !include 
+    file: packages/ujin/button/button_ekf.yaml
+    vars:
+      delta_brigh: 10%
+      
+  zero_dimm: !include 
+    file: packages/ujin/dimmer/zero_dimm_ekf.yaml
+    vars:
+      dimmer1_zero: GPIO25 
+      dimmer2_zero: GPIO39
+      dimmer1_gate: GPIO33 
+      dimmer2_gate: GPIO27 
+      type_light1: binary # monochromatic #
+      type_light2: binary # monochromatic #
+
 # Zigbee шлюз      
  # zigbee: !include 
  #   file: packages/ujin/zigbee.yaml
@@ -121,13 +140,11 @@ packages:
       noise_ws: GPIO19
       noise_din: GPIO21
 
-
   pir: !include 
     file: packages/ujin/sensor/pir_ekf.yaml
     vars:
       pir_pin: GPIO2
       pir_addres: 0x2F
-
 
 #-------------------------------------------
 # OUTPUT
@@ -150,24 +167,8 @@ rtttl:
 switch:
   - platform: template
     name: "Звук"
-    id: sound_id
-    icon: mdi:light-switch-off
-    optimistic: True
-    entity_category: config
-
-
-  - platform: template
-    name: "Дисплей"
-    id: display_id
+    id: sound
     icon: mdi:light-switch-off
     optimistic: True
     entity_category: config
     restore_mode: RESTORE_DEFAULT_ON
-    
-  - platform: gpio
-    name: "touch"
-    pin: 
-      number: 20
-      inverted: true
-    restore_mode: RESTORE_DEFAULT_ON
-
