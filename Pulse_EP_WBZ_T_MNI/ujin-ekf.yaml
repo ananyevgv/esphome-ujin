@@ -38,7 +38,8 @@ i2c:
   sda: GPIO13
   scl: GPIO15
   scan: true
-
+  frequency: 400000 
+  
 #-------------------------------------------
 # PACKAGES
 #-------------------------------------------
@@ -52,16 +53,22 @@ packages:
     vars:
       delta_brigh: 10%
       
-  zero_dimm: !include 
-    file: packages/ujin/dimmer/zero_dimm_ekf.yaml
+  #zero_dimm: !include 
+  #  file: packages/ujin/dimmer/zero_dimm_ekf.yaml
+  #  vars:
+  #    dimmer1_zero: GPIO25 
+  #    dimmer2_zero: GPIO39
+  #    dimmer1_gate: GPIO33 
+  #    dimmer2_gate: GPIO27 
+  #    type_light1: binary # monochromatic #
+  #    type_light2: binary # monochromatic #
+  relay: !include 
+    file: packages/ujin/dimmer/relay_ekf.yaml
     vars:
-      dimmer1_zero: GPIO25 
-      dimmer2_zero: GPIO39
-      dimmer1_gate: GPIO33 
-      dimmer2_gate: GPIO27 
-      type_light1: binary # monochromatic #
-      type_light2: binary # monochromatic #
-
+      relay_1: GPIO25 
+      relay_2: GPIO33
+#      relay_3: GPIO39 
+# and copy file esphome/packages/ujin
 # Zigbee шлюз      
  # zigbee: !include 
  #   file: packages/ujin/zigbee.yaml
@@ -129,7 +136,7 @@ packages:
       id_bme680_iaq: bme680_iaq
       id_bme680_co2: bme680_co2
       id_bme680_voc: bme680_voc
-      model_bme: bme688
+      model_bme: bme680
       address_bme680: 0x76
       t_offset: 0
 
@@ -146,6 +153,17 @@ packages:
       pir_pin: GPIO2
       pir_addres: 0x2F
 
+  ir_receiver: !include 
+    file: packages/ujin/sensor/ir_receiver.yaml
+    vars:
+      pin_ir_receiver: GPIO4
+
+# ИК передатчик
+  ir_transmitter: !include 
+    file: packages/ujin/sensor/ir_transmitter.yaml
+    vars:
+      pin_ir_transmitter: GPIO14
+      
 #-------------------------------------------
 # OUTPUT
 #-------------------------------------------    
@@ -172,3 +190,9 @@ switch:
     optimistic: True
     entity_category: config
     restore_mode: RESTORE_DEFAULT_ON
+
+  - platform: gpio
+    id: I2C
+    pin: 20
+    restore_mode: ALWAYS_ON
+    
