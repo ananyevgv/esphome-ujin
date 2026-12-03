@@ -96,6 +96,9 @@
 
 ---
 
+ [![firmware](/images/firmware.jpg)]
+
+
 <div align="center">
   <sub>
     💡 Разработано для ESPHome | 
