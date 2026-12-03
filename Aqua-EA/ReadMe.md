@@ -94,6 +94,10 @@
 
 ---
 
+##  Прошивка 
+
+<img src="./images/firmware.jpg" width="300">
+
 <div align="center">
   <sub>
     💡 Разработано для ESPHome | 
