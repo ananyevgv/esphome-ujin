@@ -110,6 +110,9 @@
 
 ---
 
+<img src="./images/firmware.jpg" width="300">
+<img src="./images/adapter.jpg" width="150">
+
 <div align="center">
   <sub>
     💡 Разработано для ESPHome | 
