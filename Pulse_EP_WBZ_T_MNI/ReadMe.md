@@ -99,7 +99,7 @@
 ##  Прошивка 
 
 <img src="./images/firmware.jpg" width="300">
-
+<img src="./images/adapter.jpg" width="100">
 
 
 <div align="center">
