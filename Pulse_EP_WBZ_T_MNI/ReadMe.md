@@ -112,9 +112,8 @@
 3. **Считайте дамп** с помощью `esptool.py
 `. Для ESP32-PICO-V3-02 с 8 МБ флеш-памяти (стандартный объём для этой модели) команда будет такой:
 
-   ```bash
-   esptool.py
- --port COM4 read_flash 0x0 0x800000 factory_backup.bin
+   ```
+bash esptool.py --port COM4 read_flash 0x0 0x800000 factory_backup.bin
    ```
 
    * Замените `COM4` на ваш порт.
