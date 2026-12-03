@@ -9,11 +9,8 @@
 
 
 external_components:
-  - source: # github://ananyevgv/esphome-components
-      type: local
-      path: my_components
+  - source: github://ananyevgv/esphome-components
     components: [ aw9310x ]
-    #ref: MQ
     refresh: 0s        
         
 #-------------------------------------------
