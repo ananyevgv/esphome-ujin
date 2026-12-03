@@ -171,7 +171,7 @@ remote_receiver:
           then:
             - text_sensor.template.publish:
                 id: ir_code
-                state: !lambda 'return str_sprintf("LG|D:0x%08llX|B:%u", x.data, x.nbits);'
+                state: !lambda 'return str_sprintf("LG|D:0x%08lX|B:%u", (unsigned long) x.data, x.nbits);'
 
   on_magiquest:
     then:
@@ -294,7 +294,7 @@ remote_receiver:
           then:
             - text_sensor.template.publish:
                 id: ir_code
-                state: !lambda 'return str_sprintf("SAMSUNG36|A:0x%04X|C:0x%04X", x.address, x.command);'
+                state: !lambda 'return str_sprintf("SAMSUNG36|A:0x%04lX|C:0x%04lX", (unsigned long) x.address, (unsigned long) x.command);'
 
   on_sony:
     then:
@@ -339,17 +339,17 @@ remote_receiver:
             - text_sensor.template.publish:
                 id: ir_code
                 state: !lambda 'return str_sprintf("Toto: Первый код %u Второй код %u Команда %u", x.rc_code_1, x.rc_code_2, x.command);' 
-      - logger.log:
-          format: "on_toto: %u %u %u"
-          args: ["x.rc_code_1", "x.rc_code_2", "x.command"]
+    #  - logger.log:
+    #      format: "on_toto: %u %u %u"
+    #      args: ["x.rc_code_1", "x.rc_code_2", "x.command"]
   on_roomba:
     then:
       - text_sensor.template.publish:
           id: ir_code
           state: !lambda 'return str_sprintf("Roomba: Команда %u", x.data);' 
-      - logger.log:
-          format: "on_roomba: %u"
-          args: ["x.data"]
+   #   - logger.log:
+    #      format: "on_roomba: %u"
+     #     args: ["x.data"]
 
 #-------------------------------------------
 # SELECT
