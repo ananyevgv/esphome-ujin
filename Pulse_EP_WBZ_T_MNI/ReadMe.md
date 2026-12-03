@@ -96,7 +96,8 @@
 
 ---
 
- [![firmware](/images/firmware.jpg)]
+<img src="./images/firmware.jpg)" width="300">
+
 
 
 <div align="center">
