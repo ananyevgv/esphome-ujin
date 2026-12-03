@@ -91,7 +91,7 @@
 
 ```
    
-bash esptool.py --port COM4 read_flash 0x0 0x800000 factory_backup.bin
+bash esptool.py --port COM4 read_flash 0x0 0x400000 factory_backup.bin
 
 ```
 
