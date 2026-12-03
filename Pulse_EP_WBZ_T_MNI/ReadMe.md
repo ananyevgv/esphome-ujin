@@ -96,7 +96,7 @@
 
 ---
 
-<img src="./images/firmware.jpg)" width="300">
+<img src="./images/firmware.jpg" width="300">
 
 
 
