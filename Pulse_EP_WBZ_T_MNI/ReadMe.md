@@ -96,6 +96,8 @@
 
 ---
 
+##  Прошивка 
+
 <img src="./images/firmware.jpg" width="300">
 
 
