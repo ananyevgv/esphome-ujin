@@ -98,7 +98,8 @@ bash esptool.py --port COM4 read_flash 0x0 0x800000 factory_backup.bin
    * Замените `COM4` на ваш порт.
    * `0x400000` — это 4 МБ.
 
-<img src="./images/connect_in2.jpg" width="150">
+<img src="./images/firmware.jpg" width="300">
+<img src="./images/adapter.jpg" width="150">
 
 <div align="center">
   <sub>
