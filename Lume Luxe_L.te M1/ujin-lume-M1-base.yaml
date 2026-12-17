@@ -1,0 +1,85 @@
+substitutions:
+  name: ujin-lume-m1
+  device_description: lume L.te M1
+  sda_i2c: GPIO7
+  scl_i2c: GPIO8
+  beeper_ledc: GPIO32
+
+esphome:
+  name: "${name}"
+  comment: "${device_description}"
+  platformio_options:
+    board_upload.maximum_size: 7864320
+
+esp32:
+  board: denky_d4
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+    advanced:
+      minimum_chip_revision: "3.1"
+
+psram:
+  mode: quad
+  speed: 80MHz
+
+i2c:
+  sda:
+    number: $sda_i2c
+    ignore_pin_validation_error: true
+  scl:
+    number: $scl_i2c
+    ignore_pin_validation_error: true
+  scan: true
+  id: bus_a
+
+
+output:
+  - platform: advanced_ac_dimmer
+    gate_pin: GPIO19
+    id: dimmer1
+    zero_cross_pin:
+      number: GPIO5
+      mode: input: true
+    method: leading
+    zc_method: edges
+    init_with_n_half_cycles: 10
+    min_power: 0.30
+    max_power: 1.0
+
+  - platform: advanced_ac_dimmer
+    gate_pin: GPIO25
+    id: dimmer2
+    zero_cross_pin:
+      number: GPIO5
+      mode: input: true
+    method: leading
+    zc_method: edges
+    init_with_n_half_cycles: 10
+    min_power: 0.30
+    max_power: 1.0
+
+
+light:
+  - platform: esp32_rmt_led_strip
+    channel_colors: GRB
+    pin: GPIO26
+    num_leds: 5
+    chipset: WS2812
+    id: led_ww
+
+
+output:
+  - platform: ledc
+    pin: $beeper_ledc
+    id: rtttl_out
+
+# Zigbee
+uart:
+  - id: uart_zigbee
+    baud_rate: 115200
+    rx_pin: GPIO14
+    tx_pin: GPIO27
+    data_bits: 8
+    stop_bits: 1
+    parity: NONE
