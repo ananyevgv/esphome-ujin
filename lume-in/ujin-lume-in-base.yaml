@@ -1,0 +1,94 @@
+substitutions:
+  name: ujin-lume-in
+  device_description: ujin-lume-in
+
+esphome:
+  name: "${name}"
+  friendly_name: ujin-lume-in
+  comment: "${device_description}"
+
+esp32:
+  board: denky_d4
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+    advanced:
+      minimum_chip_revision: "3.1"
+
+psram:
+  mode: quad
+  speed: 80MHz
+
+output:
+  - platform: advanced_ac_dimmer
+    gate_pin: GPIO22
+    id: dimmer1
+    zero_cross_pin:
+      number: GPIO32
+      mode: input: true
+    method: leading
+    zc_method: edges
+    init_with_n_half_cycles: 10
+    min_power: 0.30
+    max_power: 1.0
+
+  - platform: advanced_ac_dimmer
+    gate_pin: GPIO19
+    id: dimmer2
+    zero_cross_pin:
+      number: GPIO33
+      mode: input: true
+    method: leading
+    zc_method: edges
+    init_with_n_half_cycles: 10
+    min_power: 0.30
+    max_power: 1.0
+
+sensor:
+  - platform: adc
+    pin: 34
+    id: adc_34
+    name: "adc_34"
+    update_interval: 10s
+    attenuation: auto
+
+  - platform: adc
+    pin: 35
+    id: adc_35
+    name: "adc_35"
+    update_interval: 10s
+    attenuation: auto
+
+
+output:
+  - platform: gpio
+    pin: GPIO4
+    id: gpio_4
+
+light:
+  - platform: binary
+    output: gpio_4
+    id: led_relay
+    name: light gpio4
+
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO0
+      inverted: true
+    name: "button"
+
+  - platform: gpio
+    pin:
+      number: GPIO25
+      inverted: true
+    name: "external button 1"
+    id: button_1
+
+  - platform: gpio
+    pin:
+      number: GPIO26
+      inverted: true
+    name: "external button 2"
+    id: button_2
