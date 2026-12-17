@@ -1,0 +1,96 @@
+substitutions:
+  name: "ujin-connect-din"
+  device_description: "почти реле"
+
+esphome:
+  name: $name
+  friendly_name: ujin-connect-din
+
+esp8266:
+  board: esp12e
+
+
+switch:
+  - platform: gpio
+    name: "Реле 1"
+    pin: GPIO4
+    id: relay1
+
+  - platform: gpio
+    name: "Реле 2"
+    pin: GPIO5
+    id: relay2
+
+
+output:
+  - platform: gpio
+    pin: GPIO15
+    id: gpio_15
+
+  - platform: gpio
+    pin: GPIO14
+    id: gpio_14
+
+  - platform: gpio
+    pin: GPIO16
+    id: gpio_16
+
+
+light:
+  - platform: binary
+    name: "${name} настройка"
+    output: gpio_15
+    id: led_setting
+
+  - platform: binary
+    output: gpio_14
+    name: "${name} канал 1"
+    id: led_channel1
+
+  - platform: binary
+    output: gpio_16
+    name: "${name} канал 2"
+    id: led_channel2
+
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO0
+      inverted: true
+    name: "${name} настройка"
+
+  - platform: gpio
+    pin:
+      number: GPIO2
+      inverted: true
+    name: "${name} канал 1"
+    id: channel1
+
+  - platform: gpio
+    pin:
+      number: GPIO13
+      inverted: true
+    name: "${name} канал 2"
+    id: cannel2
+
+  - platform: gpio
+    pin:
+      number: GPIO12
+      inverted: true
+    id: input1
+    name: "${name} Вход 1"
+
+  - platform: analog_threshold
+    name: "${name} Вход 2"
+    id: input2
+    threshold: 0.5
+    sensor_id: button_adc
+    device_class: motion
+    icon: mdi:motion-sensor
+
+sensor:
+  - platform: adc
+    id: button_adc
+    pin: A0
+    update_interval: .3s
