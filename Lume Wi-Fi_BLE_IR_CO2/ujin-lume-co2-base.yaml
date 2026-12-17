@@ -1,0 +1,60 @@
+substitutions:
+  name: ujin-lume-co2
+  device_description: Lume Luxe wifi/BLE/IR/CO2
+  sda_i2c: GPIO21
+  scl_i2c: GPIO22
+
+esphome:
+  name: "${name}"
+  comment: "${device_description}"
+
+
+esp32:
+  board: freenove_esp32_wrover
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+ 
+
+
+uart:
+  - id: uart_0
+    baud_rate: 115200
+    rx_pin: GPIO3
+    tx_pin: GPIO1
+    data_bits: 8
+    stop_bits: 1
+
+i2c:
+  sda: $sda_i2c
+  scl: $scl_i2c
+
+
+light:
+  - platform: esp32_rmt_led_strip
+    channel_colors: GRB
+    pin: GPIO26
+    num_leds: 5
+    chipset: WS2812
+    id: led_ww
+
+
+remote_transmitter:
+  pin: GPIO25
+  carrier_duty_percent: 50%
+  non_blocking: 'true'
+
+
+i2s_audio:
+  i2s_lrclk_pin: GPIO13
+
+microphone:
+  - platform: i2s_audio
+    id: external_mic
+    adc_type: external
+    i2s_din_pin: GPIO15
+    channel: left
+    pdm: true
+    bits_per_sample: 16bit
+    sample_rate: 16000
+
