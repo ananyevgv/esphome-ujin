@@ -1,0 +1,118 @@
+substitutions:
+  name: ujin-heat-display
+  device_description: Ujin heat display
+  room: kithen
+
+esphome:
+  name: "${name}"
+  friendly_name: ujin-heat-display
+  comment: "${device_description}"
+
+esp32:
+  board: denky_d4
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+    advanced:
+      minimum_chip_revision: "3.1"
+
+i2c:
+  sda: GPIO13
+  scl: GPIO15
+  scan: true
+
+# Zigbee
+uart:
+  - id: uart_zigbee
+    baud_rate: 115200
+    rx_pin: GPIO3
+    tx_pin: GPIO14
+    data_bits: 8
+    stop_bits: 1
+    parity: NONE
+
+
+spi:
+  mosi_pin: GPIO19
+  clk_pin: GPIO22
+
+display:
+  - platform: mipi_spi
+    model: GC9A01A
+    id: my_display
+    invert_colors: true
+    data_rate: 80 MHz
+    dc_pin: GPIO21
+    reset_pin: GPIO5
+    auto_clear_enabled: false
+
+
+output:
+  - platform: ledc
+    pin:
+      number: GPIO0
+      inverted: true
+    id: GPIO0
+    frequency: 100Hz
+
+light:
+  - platform: monochromatic
+    output: GPIO0
+    name: Backlight
+    id: backlight
+
+
+output:
+  - platform: ledc
+    pin: GPIO12
+    id: rtttl_out
+
+
+i2s_audio:
+  i2s_lrclk_pin:
+    number: 7
+    ignore_pin_validation_error: true
+  i2s_bclk_pin: 20
+
+microphone:
+  - platform: i2s_audio
+    id: external_mic
+    adc_type: external
+    i2s_din_pin:
+      number: 8
+      ignore_pin_validation_error: true
+    channel: stereo
+    pdm: false
+    bits_per_sample: 16bit
+    sample_rate: 16000
+
+
+switch:
+  - platform: gpio
+    pin: GPIO25
+    id: relay_1
+  - platform: gpio
+    pin: GPIO27
+    id: relay_2
+
+
+sensor:
+  - platform: adc
+    pin: 36
+    id: adc_36
+    internal: true
+    update_interval: 0.1s
+    attenuation: auto
+
+  - platform: adc
+    pin: 34
+    name: adc_34
+    id: adc_34
+    attenuation: auto
+    update_interval: 20s
+
+  - platform: resistance
+    sensor: adc_34
+    configuration: UPSTREAM
+    resistor: 100 kOhm
+    name: resistor_34
