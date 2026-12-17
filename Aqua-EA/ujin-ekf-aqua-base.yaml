@@ -1,0 +1,52 @@
+substitutions:
+  name: ujin-ekf-aqua
+  device_description: Ujin ekf aqua
+
+esphome:
+  name: $name
+  friendly_name: ujin-ekf-aqua
+
+esp32:
+  board: denky_d4
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+    advanced:
+      minimum_chip_revision: "3.1"
+
+i2c:
+  sda: GPIO13
+  scl: GPIO15
+  scan: true
+
+
+switch:
+  - platform: gpio
+    pin: GPIO25
+    id: aqua_close
+  - platform: gpio
+    pin: GPIO27
+    id: aqua_open
+
+sensor:
+  - platform: adc
+    pin: GPIO35
+    id: adc_leak
+    internal: true
+    update_interval: 5s
+    attenuation: auto
+
+
+light:
+  - platform: esp32_rmt_led_strip
+    rgb_order: GRB
+    pin: GPIO5
+    num_leds: 35
+    chipset: WS2812
+    id: led_ww
+
+
+output:
+  - platform: ledc
+    pin: GPIO12
+    id: rtttl_out
