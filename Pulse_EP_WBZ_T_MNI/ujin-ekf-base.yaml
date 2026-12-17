@@ -1,0 +1,108 @@
+substitutions:
+  name: ujin-ekf
+  device_description: Ujin ekf
+  room: "Холл"
+
+esphome:
+  name: $name
+  friendly_name: ujin-ekf
+
+esp32:
+  board: denky_d4
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+    advanced:
+      minimum_chip_revision: "3.1"
+      flash_chip: generic
+      sram1_as_iram: true
+
+psram:
+  mode: quad
+  speed: 80MHz
+
+
+i2c:
+  sda: GPIO13
+  scl: GPIO15
+  scan: true
+
+output:
+  - platform: ac_dimmer
+    gate_pin: GPIO33          
+    id: dimmer1
+    zero_cross_pin:
+      number: GPIO25          
+      mode:
+        input: true
+      inverted: yes
+    min_power: 30%
+    init_with_half_cycle: true
+
+  - platform: ac_dimmer
+    id: dimmer2
+    gate_pin: GPIO27          
+    zero_cross_pin:
+      number: GPIO39          
+      mode:
+        input: true
+      inverted: yes
+    min_power: 30%
+    init_with_half_cycle: true
+
+light:
+  - platform: monochromatic
+    output: dimmer1
+    name: "1 лампа"
+    id: light_dimmer1
+    restore_mode: ALWAYS_OFF
+    icon: mdi:numeric-1-circle-outline
+
+  - platform: monochromatic
+    output: dimmer2
+    name: "2 лампа"
+    id: light_dimmer2
+    restore_mode: ALWAYS_OFF
+    icon: mdi:numeric-2-circle-outline
+
+
+light:
+  - platform: esp32_rmt_led_strip
+    channel_colors: GRB
+    pin: GPIO5
+    num_leds: 35
+    chipset: WS2812
+    id: led_ww
+
+output:
+  - platform: ledc
+    pin: GPIO12
+    id: rtttl_out
+
+rtttl:
+  output: rtttl_out
+  gain: 60%
+
+sensor:
+  - platform: adc
+    pin: 37
+    id: adc_internal
+    attenuation: auto
+    internal: true
+
+  - platform: resistance
+    id: ntc_sensor_internal
+    sensor: adc_internal
+    configuration: UPSTREAM
+    resistor: 10 kOhm
+    internal: true
+
+  - platform: ntc
+    sensor: ntc_sensor_internal
+    calibration:
+      b_constant: 3980
+      reference_temperature: 25°C
+      reference_resistance: 10 kOhm
+    name: NTC internal
+    icon: mdi:thermometer
+    id: NTC_temperature_internal
