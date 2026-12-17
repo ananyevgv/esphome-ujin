@@ -1,0 +1,74 @@
+substitutions:
+  name: ujin-lume-m2
+  device_description: lume L.te M2
+  sda_i2c: GPIO7
+  scl_i2c: GPIO8
+
+esphome:
+  name: "${name}"
+  comment: "${device_description}"
+  platformio_options:
+    board_upload.maximum_size: 7864320
+
+esp32:
+  board: denky_d4
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+    advanced:
+      minimum_chip_revision: "3.1"
+
+psram:
+  mode: quad
+  speed: 80MHz
+
+# UART диммера
+uart:
+  - id: uart_0
+    baud_rate: 115200
+    rx_pin: GPIO3
+    tx_pin: GPIO1
+    data_bits: 8
+    stop_bits: 1
+
+i2c:
+  sda:
+    number: $sda_i2c
+    ignore_pin_validation_error: true
+  scl:
+    number: $scl_i2c
+    ignore_pin_validation_error: true
+  scan: true
+  id: bus_a
+
+# Светодиоды WS2812
+light:
+  - platform: esp32_rmt_led_strip
+    channel_colors: GRB
+    pin: GPIO33
+    num_leds: 5
+    chipset: WS2812
+    id: led_ww
+
+
+i2s_audio:
+  i2s_lrclk_pin: GPIO21
+
+microphone:
+  - platform: i2s_audio
+    id: external_mic
+    adc_type: external
+    i2s_din_pin: GPIO22
+    channel: left
+    pdm: true
+    bits_per_sample: 16bit
+    sample_rate: 16000
+
+
+remote_transmitter:
+  pin: GPIO13
+  carrier_duty_percent: 50%
+  non_blocking: 'true'
+
+# Датчики I2C (адреса из конфигов):
+# BH1750 0x23, BME680 0x76, PIR MCP453x 0x2F
