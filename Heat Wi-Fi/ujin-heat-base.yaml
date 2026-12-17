@@ -1,0 +1,69 @@
+substitutions:
+  room: kitchen
+  name: ujin-heat
+  device_description: Ujin heat
+
+esphome:
+  name: $name
+
+esp8266:
+  board: esp12e
+
+i2c:
+  sda: GPIO4
+  scl: GPIO5
+  scan: true
+
+
+
+switch:
+  - platform: gpio
+    pin: GPIO3
+    id: relay
+
+output:
+  - platform: esp8266_pwm
+    pin: GPIO15
+    id: rtttl_out
+
+
+light:
+  - platform: neopixelbus
+    type: GRB
+    variant: ws2812
+    pin: GPIO2
+    num_leds: 3
+    id: led_ww
+
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO0
+      inverted: true
+    name: "button"
+
+sensor:
+  - platform: adc
+    pin: A0
+    id: adc_A0
+    name: "adc_A0"
+    update_interval: 1s
+    filters:
+      - multiply: 3.3
+
+  - platform: resistance
+    id: resistance_sensor
+    sensor: adc_A0
+    configuration: UPSTREAM
+    resistor: 4.5kOhm
+    name: Resistance Sensor
+
+  - platform: ntc
+    sensor: resistance_sensor
+    calibration:
+      b_constant: 3980
+      reference_temperature: 25°C
+      reference_resistance: 10kOhm
+    name: NTC Temperature
+    id: NTC_Temperature
