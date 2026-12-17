@@ -1,0 +1,92 @@
+substitutions:
+  name: "ujin-connect-in"
+  device_description: "реле"
+
+esphome:
+  name: $name
+
+esp8266:
+  board: esp_wroom_02
+
+
+switch:
+  - platform: gpio
+    name: "Реле"
+    pin: GPIO4
+    id: relay
+
+
+output:
+  - platform: gpio
+    pin:
+      number: GPIO16
+      inverted: true
+    id: gpio_16
+
+light:
+  - platform: binary
+    output: gpio_16
+    id: led_relay
+
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO5
+      inverted: true
+      allow_other_uses: true
+    id: zero
+
+  - platform: gpio
+    pin:
+      number: GPIO0
+      inverted: true
+    name: "button"
+
+  - platform: gpio
+    pin:
+      number: GPIO13
+      inverted: true
+    name: "external button"
+
+sensor:
+  - platform: adc
+    name: ADC
+    pin: A0
+    update_interval: 30s
+
+  - platform: hlw8012
+    current_resistor: 0.001
+    voltage_divider: 2520
+    model: hlw8012
+    sel_pin:
+      number: GPIO15
+    cf_pin: GPIO12
+    cf1_pin: GPIO14
+    current:
+      name: "Current"
+      accuracy_decimals: 2
+    voltage:
+      name: "Voltage"
+      accuracy_decimals: 1
+    power:
+      name: "Power"
+      accuracy_decimals: 2
+    energy:
+      name: "Energy"
+      accuracy_decimals: 2
+    update_interval: 5s
+
+  - platform: pulse_counter
+    name: "Frequency"
+    icon: 'mdi:pulse'
+    pin:
+      number: GPIO5
+      mode:
+        input: true
+      allow_other_uses: true
+    unit_of_measurement: 'Hz'
+    update_interval: 5s
+    accuracy_decimals: 0
+    filters:
+      - multiply: 0.0054
