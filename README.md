@@ -13,6 +13,9 @@
 </div>
 
 > ⚠️ **Важно**: Перед прошивкой на ESPHome обязательно посмотрите LOG устройства и сделайте **резервную копию (backup)**.
+esptool --port COM1 --baud 921600 read_flash 0x00000 0x800000 backup.bin 8мб
+esptool --port COM1 --baud 921600 read_flash 0x00000 0x400000 backup.bin 4мб
+
 
 ---
 
