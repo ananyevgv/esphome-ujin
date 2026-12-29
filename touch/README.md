@@ -7,7 +7,7 @@
 [esphome-release]: https://GitHub.com/esphome/esphome/releases/
 
 <div align="center">
-  <h1>🔆 Двухканальная кнопка</h1>
+  <h1>🔆 Двухканальная кнопка не протестировано нет устройства</h1>
   <br/>
 </div>
 
