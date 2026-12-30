@@ -19,7 +19,6 @@ esptool --port COM1 --baud 921600 read_flash 0x00000 0x800000 backup.bin 8мб
 esptool --port COM1 --baud 460800 --stub-version 2 read_flash 0x00000 0x800000  backup.bin
 esptool --port COM1 --baud 115200 --no-stub read_flash 0x00000 0x800000  backup.bin
 esptool --port COM1 --baud 921600 read_flash 0x00000 0x400000 backup.bin 4мб
-'''
 
 ---
 
